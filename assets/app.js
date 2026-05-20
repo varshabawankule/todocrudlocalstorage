@@ -42,5 +42,19 @@ result+=`</ul>`
 }
 createCards(todoArr)
 
+function onremove(ele){
+    let removeId = ele.closest('li').id
 
+    let getconfirm = confirm('Are you sure you want to remove?')
+
+    if(getconfirm){
+        let index = todoArr.findIndex(ele => ele.todoId == removeId)
+
+        let removeObj = todoArr.splice(index,1)
+
+        ele.closest('li').remove()
+        
+    }
+
+}
 
